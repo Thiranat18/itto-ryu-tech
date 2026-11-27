@@ -86,12 +86,17 @@
     "protectedTitle": "Protected",
     "protectedText": "Free to use on TradingView. The source code is protected.",
     "viewTool": "View tool",
+    "soon": "Coming to TradingView",
     "openOnTv": "Open on TradingView"
   },
   "tool": {
     "back": "All tools",
     "by": "By Thiranat",
     "tended": "Last tended",
+    "soonTitle": "Not on TradingView yet",
+    "soonBefore": "This page describes “",
+    "soonAfter": "” as it is being prepared for publication. It will be free and open-source, and the link will appear here once the script is public.",
+    "settingsNoteSoon": "Defaults and ranges from the script source, version {v}, not yet published on TradingView.",
     "openOnTv": "Open on TradingView",
     "imgAlt": "{name} readings on an example TradingView chart (illustrative only)",
     "caption": "Illustrative only, on past data, not a trade idea. Chart by TradingView.",

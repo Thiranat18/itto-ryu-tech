@@ -242,6 +242,13 @@ a.tile-fill:hover{background:var(--kinari-2)}
 .sw-obS{width:18px;height:12px;background:#E6A29C33;border:1px solid #E6A29C8C;border-radius:1px}
 .sw-vp{width:18px;height:12px;background:linear-gradient(90deg,#9BB0C166 0 60%,transparent 60%);border-radius:1px}
 .sw-poc{width:18px;border-top:2px solid #E67E22}
+.sw-mfe{width:18px;border-top:3px solid #0072B2}
+.sw-mae{width:18px;border-top:3px solid #D55E00}
+.sw-leg{width:18px;border-top:2px solid #CC79A7}
+.sw-rev{width:18px;border-top:2px dashed #CC79A7}
+.sw-last{width:18px;border-top:2px dashed #9E9E9E}
+.legend .sw-dash{margin-top:7px}
+.sw-dash{width:18px;height:12px;background:#1B1F27;border-top:4px solid #2A303C;border-radius:1px}
 .guide{padding:32px 36px}
 .guide h2{font-family:var(--serif);font-weight:500;font-size:28px;margin-top:12px}
 .guide h2:first-child{margin-top:0}

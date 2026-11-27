@@ -13,7 +13,8 @@ export type Indicator = {
   howItWorks: string;
   howToUse: string;
   access: 'Open-source' | 'Protected';
-  url: string;
+  /** TradingView script page. Left out while the script is not yet published. */
+  url?: string;
   image: string;
   imageWidth: number;
   imageHeight: number;
@@ -42,7 +43,13 @@ export type Indicator = {
       | 'obD'
       | 'obS'
       | 'vp'
-      | 'poc';
+      | 'poc'
+      | 'mfe'
+      | 'mae'
+      | 'leg'
+      | 'rev'
+      | 'last'
+      | 'dash';
     label: string;
   }[];
   /** Date the guide was last checked against the published script (YYYY-MM-DD). */
@@ -70,7 +77,8 @@ export type Manual = {
   presetsLabel?: string;
 };
 
-// Only scripts published publicly on TradingView. No test status or performance figures (owner's decision).
+// Scripts published publicly on TradingView, plus mfe-mae-regime-distances, added before publication at the owner's
+// request (2026-11-27): it has no url until the script is public. No test status or performance figures (owner's decision).
 export const indicators: Indicator[] = [
   {
     slug: 'ichimoku-itto',
@@ -239,6 +247,59 @@ export const indicators: Indicator[] = [
       { swatch: 'obS', label: 'Supply order block with its volume, low / mid / high' },
       { swatch: 'vp', label: 'Leg volume profile, rows right of price, value area dotted' },
       { swatch: 'poc', label: 'POC of the leg, and Smart POC levels of finished legs' },
+    ],
+  },
+  {
+    slug: 'mfe-mae-regime-distances',
+    name: 'MFE MAE Regime Distances',
+    tvTitle: 'MFE MAE Regime Distances by [Itto-Ryu]',
+    category: 'Research',
+    summary: 'How far price usually travelled from a swing point, and how far it usually came back, in ATR.',
+    howItWorks:
+      'MFE (Maximum Favorable Excursion) is the furthest price moved in the direction of a position while it was open; MAE (Maximum Adverse Excursion) is the furthest it moved against it. The idea comes from John Sweeney\'s work on adverse excursion. This tool measures both on the chart\'s own history. An ATR zigzag on closed bars confirms a swing once price comes back 2 ATR from the extreme. For every past swing of the same kind it takes the largest move in the leg\'s direction within the next H bars (10 by default), divided by ATR(14) of the swing bar, and draws the P25, P50, P75 and P90 of those distances from the swing point of the leg that is running now. A second set, the rebound / pullback guide, does the same for moves against the leg, measured from the leg\'s low or high. The regime comes from a standard ADX(14) and DMI: Trend up, Trend down or Sideways, read on the last closed bar. A dashboard repeats the reading for 30m, 1H, 4H, 1D and 1W, each calculated inside its own timeframe. All distances are in ATR, so the same settings can be used on any symbol.',
+    howToUse:
+      'Study the MFE and MAE concept first; the tool is written for people who already work with it. Decide direction and timing with your own method, then read the levels as a ruler for distance: how far similar moves went in the past, and where the running leg stands against that history. A label such as "MFE P50 · 50%" means half of past cases travelled at least that far within H bars; a ✓ marks a level already reached. A leg beyond P75 has gone further than three quarters of past cases, which describes the leg and does not say it is over. In the dashboard, compare rows to see whether a move on a small timeframe is still inside the usual rebound or pullback of a larger one. Swings, regime and statistics use closed bars; levels measured from the leg\'s extreme move when the leg makes a new extreme.',
+    access: 'Open-source',
+    image: '/indicators/mfe-mae-regime-distances.jpg',
+    imageWidth: 1600,
+    imageHeight: 864,
+    tended: '2026-11-27',
+    settings: [
+      { name: 'Holding bars (H)', value: '10', effect: 'Window, in bars, in which every excursion is measured' },
+      { name: 'ADX threshold', value: '25', effect: 'ADX above it with +DI or -DI leading is Trend up or Trend down; at or below it is Sideways' },
+      { name: 'Regime shown', value: 'Auto', effect: 'Auto follows the regime of the last closed bar; or fix Trend up, Trend down, Sideways or All bars' },
+      { name: 'Reversal size (x ATR)', value: '2', effect: 'ATR zigzag threshold that confirms a swing; smaller = more and shorter legs' },
+      { name: 'Reference levels from', value: 'Swing point · MFE', effect: 'Levels from past swing points, from where past legs ended, or the classic form from the last close' },
+      { name: 'Dashboard', value: 'Compact', effect: 'Compact: one table for 30m, 1H, 4H, 1D, 1W. Full adds a detail table. Off hides both' },
+      { name: 'Text size', value: 'Normal', effect: 'Font size of the tables: Small, Normal or Large' },
+    ],
+    notDo: [
+      'It does not give signals or alerts. The levels are not entries, exits, targets or stops, and no level should be the reason for a decision on its own.',
+      'It does not forecast. The percentages are shares of past cases, not probabilities of the next move. In the author\'s tests on SET50 futures, leg-length statistics were close to those of a random walk.',
+      'It does not include costs or a trading rule. It is a baseline of past swings and bars; neighbouring samples overlap, and the weekly row often rests on only a few dozen swings.',
+      'It does not suit Heikin Ashi, Renko or other non-standard charts. The table shows a warning there and the values are not valid.',
+    ],
+    questions: [
+      {
+        q: 'What does "MFE P50 · 50%" mean?',
+        a: 'P50 is the level: the median distance that past swings of the same kind travelled within H bars, drawn from the swing point of the running leg. 50% is the share of past cases that went at least that far. P25 · 75%, P75 · 25% and P90 · 10% read the same way. These are shares of past cases, not probabilities of future moves.',
+      },
+      {
+        q: 'Why do some labels say Rebound (MAE) or Resume (MFE)?',
+        a: 'When the running leg goes against the regime, for example an up leg while the regime is Trend down, the levels in the leg\'s direction are named Rebound (MAE) or Pullback (MAE) and the levels on the other side Resume (MFE). The numbers are the same; only the names and colours change, so the chart reads from the side of the regime.',
+      },
+      {
+        q: 'Why can the same dashboard row differ between charts?',
+        a: 'Each row is calculated inside its own timeframe from the history TradingView loads for the chart. A chart with more or less history gives slightly different percentiles. A percentile is shown only with more than 20 past cases; otherwise the cell shows "-".',
+      },
+    ],
+    legend: [
+      { swatch: 'mfe', label: 'MFE levels P25 / P50 / P75 / P90, from the swing point of the running leg' },
+      { swatch: 'mae', label: 'Rebound / pullback guide (the MAE side), from the leg low or high' },
+      { swatch: 'leg', label: 'Swing high or low, and the leg low or high with its length in ATR' },
+      { swatch: 'rev', label: 'Reversal, where the running leg would end' },
+      { swatch: 'last', label: 'Last close, the closed price the levels are checked against' },
+      { swatch: 'dash', label: 'Dashboard: regime, leg, MFE and MAE levels for 30m, 1H, 4H, 1D, 1W' },
     ],
   },
   {

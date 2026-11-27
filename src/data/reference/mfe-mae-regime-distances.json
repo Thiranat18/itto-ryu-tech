@@ -1,0 +1,427 @@
+{
+  "version": "23.0",
+  "settings": [
+    {
+      "group": "Measurement",
+      "name": "Holding bars (H)",
+      "value": "10",
+      "range": "2 to 60",
+      "effect": "Window, in bars, in which every excursion is measured"
+    },
+    {
+      "group": "Measurement",
+      "name": "ATR length",
+      "value": "14",
+      "range": "1 or more",
+      "effect": "ATR used to scale distances: divided by ATR at the measured bar, shown as prices with the latest ATR"
+    },
+    {
+      "group": "Measurement",
+      "name": "DMI length",
+      "value": "14",
+      "range": "1 or more",
+      "effect": "Length of +DI and -DI behind the regime"
+    },
+    {
+      "group": "Measurement",
+      "name": "ADX smoothing",
+      "value": "14",
+      "range": "1 or more",
+      "effect": "Smoothing of ADX behind the regime"
+    },
+    {
+      "group": "Measurement",
+      "name": "ADX threshold",
+      "value": "25",
+      "range": "0 or more",
+      "effect": "Trend up: ADX above this and +DI > -DI. Trend down: ADX above this and -DI > +DI. Sideways: ADX at or below this"
+    },
+    {
+      "group": "Measurement",
+      "name": "Regime shown",
+      "value": "Auto",
+      "range": "Auto, Trend up, Trend down, Sideways, All bars",
+      "effect": "Auto = the regime of the last closed bar. Trend down shows the down side, every other choice the up side"
+    },
+    {
+      "group": "Session breaks",
+      "name": "Intraday break",
+      "value": "Auto",
+      "range": "Auto, Time gap, Window",
+      "effect": "How a break inside the day, such as a lunch break, is found for the gap rows. Auto: Window on TFEX symbols, Time gap elsewhere"
+    },
+    {
+      "group": "Session breaks",
+      "name": "Window start (HHMM, exchange time)",
+      "value": "1230",
+      "range": "0 to 2359",
+      "effect": "Start of the break window, used with Window"
+    },
+    {
+      "group": "Session breaks",
+      "name": "Window end (HHMM, exchange time)",
+      "value": "1345",
+      "range": "0 to 2359",
+      "effect": "End of the break window, used with Window"
+    },
+    {
+      "group": "Current leg (swing ruler)",
+      "name": "Show current leg from its swing high/low",
+      "value": "On",
+      "range": "",
+      "effect": "Draws the running leg: the swing point where it started, its extreme so far and the Reversal level"
+    },
+    {
+      "group": "Current leg (swing ruler)",
+      "name": "Reversal size (x ATR)",
+      "value": "2",
+      "range": "0.5 or more, step 0.5",
+      "effect": "ATR zigzag: a swing is confirmed when price comes back this many ATR from the extreme. Smaller = more and shorter legs"
+    },
+    {
+      "group": "Current leg (swing ruler)",
+      "name": "Show rebound / pullback guide (MAE) from the leg's extreme",
+      "value": "On",
+      "range": "",
+      "effect": "Levels against the running leg, drawn from its low (down leg) or high (up leg); they move while the leg extends"
+    },
+    {
+      "group": "Display",
+      "name": "Show reference levels",
+      "value": "On",
+      "range": "",
+      "effect": "Shows or hides the percentile level lines and their labels"
+    },
+    {
+      "group": "Display",
+      "name": "Reference levels from",
+      "value": "Swing point · MFE",
+      "range": "Swing point · MFE, Swing point · leg end, Last close",
+      "effect": "Swing point · MFE: moves from past swing points within H bars. Leg end: where past legs that got this far ended. Last close: MFE/MAE of an entry at the next bar's open, by regime"
+    },
+    {
+      "group": "Display",
+      "name": "Dashboard",
+      "value": "Compact",
+      "range": "Compact, Full, Off",
+      "effect": "Compact: one table with 30m, 1H, 4H, 1D and 1W. Full: adds the detail table of the chart's timeframe. Off: no tables"
+    },
+    {
+      "group": "Display",
+      "name": "Table: opening gaps",
+      "value": "On",
+      "range": "",
+      "effect": "Detail table rows for the gap between a close and the next open across a break; hidden when the chart has no breaks"
+    },
+    {
+      "group": "Display",
+      "name": "Table: by entry bar",
+      "value": "On",
+      "range": "",
+      "effect": "Detail table rows that split the distances by entry bar: after an overnight break, after an intraday break, any other bar"
+    },
+    {
+      "group": "Display",
+      "name": "Dashboard position",
+      "value": "Top right",
+      "range": "Top right, Middle right, Bottom right, Top left, Bottom left",
+      "effect": "Chart corner that holds the dashboard"
+    },
+    {
+      "group": "Display",
+      "name": "Detail table position (Full)",
+      "value": "Bottom left",
+      "range": "Top right, Middle right, Bottom right, Top left, Bottom left",
+      "effect": "Chart corner that holds the detail table when Dashboard = Full"
+    },
+    {
+      "group": "Display",
+      "name": "Text size",
+      "value": "Normal",
+      "range": "Small, Normal, Large",
+      "effect": "Font size of the tables"
+    }
+  ],
+  "states": [
+    {
+      "section": "Chart lines",
+      "label": "Swing high",
+      "where": "chart, pink solid line right of price",
+      "reading": "No trend reading: the start of a running down leg",
+      "measures": "The confirmed swing high where the running down leg started. An ATR zigzag on closed bars confirms it once price has come back the Reversal size (2 ATR by default) from the high. It exists only from the bar that confirms it.",
+      "setup": "Anchor of the MFE levels: in the default mode they are measured down from this price.",
+      "notMean": "Not resistance and not a stop level. It marks where the leg began.",
+      "check": "How many ATR has the leg travelled from here (see the Leg low label)?"
+    },
+    {
+      "section": "Chart lines",
+      "label": "Swing low",
+      "where": "chart, pink solid line right of price",
+      "reading": "No trend reading: the start of a running up leg",
+      "measures": "The confirmed swing low where the running up leg started. An ATR zigzag on closed bars confirms it once price has come back the Reversal size (2 ATR by default) from the low. It exists only from the bar that confirms it.",
+      "setup": "Anchor of the MFE levels: in the default mode they are measured up from this price.",
+      "notMean": "Not support and not a stop level. It marks where the leg began.",
+      "check": "How many ATR has the leg travelled from here (see the Leg high label)?"
+    },
+    {
+      "section": "Chart lines",
+      "label": "Leg low",
+      "where": "chart, thin pink line with the leg length in ATR",
+      "reading": "No trend reading: the furthest point of a running down leg",
+      "measures": "The lowest low since the swing high, with the leg length in ATR. It moves down whenever the leg makes a new low, and the rebound levels move with it.",
+      "setup": "Anchor of the rebound guide: those levels are measured up from this price.",
+      "notMean": "Not a bottom. The leg is still running until the Reversal level is reached.",
+      "check": "Which MFE percentile has the leg low already passed (the ✓ marks)?"
+    },
+    {
+      "section": "Chart lines",
+      "label": "Leg high",
+      "where": "chart, thin pink line with the leg length in ATR",
+      "reading": "No trend reading: the furthest point of a running up leg",
+      "measures": "The highest high since the swing low, with the leg length in ATR. It moves up whenever the leg makes a new high, and the pullback levels move with it.",
+      "setup": "Anchor of the pullback guide: those levels are measured down from this price.",
+      "notMean": "Not a top. The leg is still running until the Reversal level is reached.",
+      "check": "Which MFE percentile has the leg high already passed (the ✓ marks)?"
+    },
+    {
+      "section": "Chart lines",
+      "label": "Reversal",
+      "where": "chart, pink dashed line",
+      "reading": "No trend reading: where the running leg would end",
+      "measures": "The price at which the running leg would end and a new swing be confirmed: the leg extreme plus or minus the Reversal size in ATR. Checked on closed bars.",
+      "setup": "A move against the leg that stays inside this level is still counted as part of the same leg.",
+      "notMean": "Not a signal to act. It is the zigzag rule that defines the leg, nothing more.",
+      "check": "Do the rebound or pullback P50 and P75 levels sit before or beyond the Reversal level?"
+    },
+    {
+      "section": "Chart lines",
+      "label": "Last close",
+      "where": "chart, grey dashed line",
+      "reading": "No reading: a reference price",
+      "measures": "The close of the last closed bar. Rebound and pullback levels count as reached by this price, and in the Last close mode every level is measured from it.",
+      "setup": "",
+      "notMean": "Not the live price. The forming bar is not used.",
+      "check": "Has the last closed bar changed which levels carry a ✓?"
+    },
+    {
+      "section": "Level labels",
+      "label": "MFE P50 · 50%",
+      "where": "chart, blue lines and labels, first column",
+      "reading": "No trend reading: distance in the direction of the leg",
+      "measures": "For every past swing of the same kind, the largest move in the leg's direction within the next H bars, in ATR of the swing bar. P50 is the median of those distances, drawn from the swing point of the running leg; 50% is the share of past swings that went at least that far. P25 · 75%, P75 · 25% and P90 · 10% read the same way. Needs more than 20 past cases.",
+      "setup": "A ruler for how far the leg has gone against its own history. Technicians read a leg beyond P75 as already longer than three quarters of past cases in their first H bars.",
+      "notMean": "Not a target. The percentages are shares of past cases, not probabilities of the next move.",
+      "check": "Which of the four levels already carry a ✓?"
+    },
+    {
+      "section": "Level labels",
+      "label": "Rebound P50 · 50%",
+      "where": "chart, orange lines and labels, second column, down leg",
+      "reading": "No trend reading: distance against a down leg",
+      "measures": "For every past closed bar that was the low of its down leg, the largest move up from that low within the next H bars, in ATR of that bar. The level is drawn up from the running leg low and moves with it. A move of the Reversal size or more ends the leg.",
+      "setup": "Shows whether a bounce is still inside the usual size for a down leg on this chart.",
+      "notMean": "Not resistance and not a level where the bounce must stop.",
+      "check": "Is the last close below P25, or already beyond P50?"
+    },
+    {
+      "section": "Level labels",
+      "label": "Pullback P50 · 50%",
+      "where": "chart, orange lines and labels, second column, up leg",
+      "reading": "No trend reading: distance against an up leg",
+      "measures": "For every past closed bar that was the high of its up leg, the largest move down from that high within the next H bars, in ATR of that bar. The level is drawn down from the running leg high and moves with it. A move of the Reversal size or more ends the leg.",
+      "setup": "Shows whether a pullback is still inside the usual size for an up leg on this chart.",
+      "notMean": "Not support and not a level where the pullback must stop.",
+      "check": "Is the last close above P25, or already beyond P50?"
+    },
+    {
+      "section": "Level labels",
+      "label": "Rebound (MAE) P50 · 50%",
+      "where": "chart, orange, first column, up leg while the regime is Trend down",
+      "reading": "Downtrend regime with an up leg running against it",
+      "measures": "The same numbers as the MFE levels of the up leg, renamed because the leg runs against the ADX regime of the last closed bar. Seen from the regime, the move is the adverse side.",
+      "setup": "Counter-trend leg. Technicians compare its length with these levels to see how far such legs usually went.",
+      "notMean": "Not a call that the regime resumes. Only names and colours change, not the numbers.",
+      "check": "Does a higher-timeframe row in the dashboard show the same regime?"
+    },
+    {
+      "section": "Level labels",
+      "label": "Pullback (MAE) P50 · 50%",
+      "where": "chart, orange, first column, down leg while the regime is Trend up",
+      "reading": "Uptrend regime with a down leg running against it",
+      "measures": "The same numbers as the MFE levels of the down leg, renamed because the leg runs against the ADX regime of the last closed bar. Seen from the regime, the move is the adverse side.",
+      "setup": "Counter-trend leg. Technicians compare its length with these levels to see how far such legs usually went.",
+      "notMean": "Not a call that the regime resumes. Only names and colours change, not the numbers.",
+      "check": "Does a higher-timeframe row in the dashboard show the same regime?"
+    },
+    {
+      "section": "Level labels",
+      "label": "Resume (MFE) P50 · 50%",
+      "where": "chart, blue, second column, when the leg runs against the regime",
+      "reading": "No trend reading: distance back in the direction of the regime",
+      "measures": "The rebound / pullback guide of a leg that runs against the regime, renamed: measured from the leg extreme back in the regime's direction, within H bars.",
+      "setup": "",
+      "notMean": "Not a forecast that the regime resumes. The numbers are the same as the plain Rebound or Pullback levels.",
+      "check": "Is the Reversal level nearer than Resume P50?"
+    },
+    {
+      "section": "Level labels",
+      "label": "✓",
+      "where": "chart, after the price on a level label",
+      "reading": "No trend reading: the level has been reached",
+      "measures": "MFE levels get a ✓ once the leg low or high has reached them. Rebound and pullback levels get a ✓ once the last closed price has reached them.",
+      "setup": "",
+      "notMean": "Not a completed target and not a sign that the move is over.",
+      "check": "Which is the furthest level with a ✓, and what share of past cases went that far?"
+    },
+    {
+      "section": "Level labels",
+      "label": "Leg end P50 · 50%",
+      "where": "chart, blue, mode Swing point · leg end",
+      "reading": "No trend reading: where past legs ended",
+      "measures": "Where past legs in the same direction ended, counting only legs that had already reached the current length. Drawn from the swing point of the running leg.",
+      "setup": "",
+      "notMean": "Not where this leg will end. On SET50 futures the author found leg lengths close to those of a random walk.",
+      "check": "How many past legs (n in the detail table) is the level built on?"
+    },
+    {
+      "section": "Level labels",
+      "label": "MAE P50 · 50%",
+      "where": "chart, orange, mode Last close",
+      "reading": "No trend reading: distance against the regime side",
+      "measures": "The classic form. Every closed bar is an entry at the next bar's open; MAE is the largest move against the side shown within H bars, in ATR, split by ADX regime and drawn from the last closed price. The MFE levels in this mode are the same measure in the favourable direction.",
+      "setup": "",
+      "notMean": "Not a stop distance. It is a baseline of all bars, with no entry rule and no costs.",
+      "check": "How many independent entries (n_eff) stand behind the percentile?"
+    },
+    {
+      "section": "Dashboard",
+      "label": "Up · 26",
+      "where": "dashboard table, Regime column",
+      "reading": "Uptrend",
+      "measures": "ADX above the threshold (25) with +DI above -DI on the last closed bar of that row's timeframe. The number is ADX.",
+      "setup": "In this row the MFE columns hold the up-side levels and the MAE columns the down-side levels.",
+      "notMean": "Not a forecast. It is a standard ADX/DMI reading of the last closed bar.",
+      "check": "Do the rows above and below show the same regime?"
+    },
+    {
+      "section": "Dashboard",
+      "label": "Down · 35",
+      "where": "dashboard table, Regime column",
+      "reading": "Downtrend",
+      "measures": "ADX above the threshold (25) with -DI above +DI on the last closed bar of that row's timeframe. The number is ADX.",
+      "setup": "In this row the MFE columns hold the down-side levels and the MAE columns the up-side levels.",
+      "notMean": "Not a forecast. It is a standard ADX/DMI reading of the last closed bar.",
+      "check": "Do the rows above and below show the same regime?"
+    },
+    {
+      "section": "Dashboard",
+      "label": "Side · 17",
+      "where": "dashboard table, Regime column",
+      "reading": "Sideways",
+      "measures": "ADX at or below the threshold (25) on the last closed bar of that row's timeframe. The number is ADX.",
+      "setup": "With no trend side, the MFE columns follow the running leg of that row.",
+      "notMean": "Not a statement that price is in a range. It only says ADX is low.",
+      "check": "Which way does the Leg column point in this row?"
+    },
+    {
+      "section": "Dashboard",
+      "label": "▲",
+      "where": "dashboard table, Leg column",
+      "reading": "No trend reading: an up leg is running on that timeframe",
+      "measures": "The running leg of the row's timeframe, calculated inside that timeframe: swing low → leg high.",
+      "setup": "",
+      "notMean": "Not the regime. A leg can run against the regime of the same row.",
+      "check": "Is the leg with or against the Regime column of its row?"
+    },
+    {
+      "section": "Dashboard",
+      "label": "▼",
+      "where": "dashboard table, Leg column",
+      "reading": "No trend reading: a down leg is running on that timeframe",
+      "measures": "The running leg of the row's timeframe, calculated inside that timeframe: swing high → leg low.",
+      "setup": "",
+      "notMean": "Not the regime. A leg can run against the regime of the same row.",
+      "check": "Is the leg with or against the Regime column of its row?"
+    },
+    {
+      "section": "Dashboard",
+      "label": "≥ P50",
+      "where": "dashboard table, At columns",
+      "reading": "No trend reading: the furthest level reached",
+      "measures": "The furthest of the P25 / P50 / P75 / P90 levels already reached on that side. Levels in the leg's direction count as reached by the leg low or high; levels on the other side by the last closed price.",
+      "setup": "Compare rows: a small-timeframe move can still sit inside the usual rebound or pullback of a larger one.",
+      "notMean": "Not a statement that the move is stretched or finished.",
+      "check": "Which rows read ≥ P75, and how many past cases does the weekly row rest on?"
+    },
+    {
+      "section": "Dashboard",
+      "label": "< P25",
+      "where": "dashboard table, At columns",
+      "reading": "No trend reading: no level reached yet",
+      "measures": "The move on that side has not yet reached the P25 level, the distance that three quarters of past cases reached.",
+      "setup": "",
+      "notMean": "Not a statement that the move has room left.",
+      "check": "How far is the P25 price of that row from the last close?"
+    },
+    {
+      "section": "Dashboard",
+      "label": "-",
+      "where": "dashboard table, any value column",
+      "reading": "No reading",
+      "measures": "Not enough history: a percentile is calculated only with more than 20 past cases, and a row needs enough bars of its timeframe.",
+      "setup": "",
+      "notMean": "Not zero and not an error.",
+      "check": "Does the row fill in on a chart with more history loaded?"
+    },
+    {
+      "section": "Dashboard",
+      "label": "Non-standard chart: values not valid.",
+      "where": "dashboard table, last row",
+      "reading": "No reading",
+      "measures": "The chart is Heikin Ashi, Renko or another non-standard type, whose prices are synthetic.",
+      "setup": "",
+      "notMean": "The numbers shown are not valid distances.",
+      "check": "Switch to standard candles and read again."
+    },
+    {
+      "section": "Detail table (Full)",
+      "label": "Entries  ·  n / n_eff",
+      "where": "detail table, mode Last close",
+      "reading": "No reading: sample size",
+      "measures": "n is the number of entries behind the percentiles; n_eff counts only one entry every H bars, because neighbouring windows overlap.",
+      "setup": "",
+      "notMean": "A large n does not mean many independent cases.",
+      "check": "Is n_eff large enough to trust P90?"
+    },
+    {
+      "section": "Detail table (Full)",
+      "label": "Opening gap, |gap| in price",
+      "where": "detail table, gap rows",
+      "reading": "No trend reading: size of opening gaps",
+      "measures": "Percentiles of the gap between a bar's close and the next bar's open across an overnight or intraday break, for the regime shown, with the share of gaps that were up.",
+      "setup": "",
+      "notMean": "Not a forecast of the next open.",
+      "check": "Is the usual gap large next to the MAE P50 distance?"
+    },
+    {
+      "section": "Detail table (Full)",
+      "label": "By entry bar, in price",
+      "where": "detail table, entry rows",
+      "reading": "No trend reading: distances by the bar entered",
+      "measures": "The same MFE and MAE distances split by the bar that is entered: first bar after an overnight break, first bar after an intraday break, any other bar.",
+      "setup": "",
+      "notMean": "Not a recommendation about when to enter.",
+      "check": "Do the first bars after a break show wider distances than other bars?"
+    },
+    {
+      "section": "Detail table (Full)",
+      "label": "Baseline of all closed bars, not a signal. No costs.",
+      "where": "detail table, last row",
+      "reading": "No reading: a reminder",
+      "measures": "The table describes past bars and swings of this chart. No trading rule is applied, and commission and slippage are not included.",
+      "setup": "",
+      "notMean": "The distances are not results of a strategy.",
+      "check": "Which rule of your own decides direction and timing?"
+    }
+  ]
+}

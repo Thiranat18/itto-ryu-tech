@@ -112,12 +112,17 @@
     "protectedTitle": "Protected",
     "protectedText": "ใช้ฟรีบน TradingView ซอร์สโค้ดถูกปกป้องไว้",
     "viewTool": "ดูเครื่องมือนี้",
+    "soon": "เตรียมเผยแพร่บน TradingView",
     "openOnTv": "เปิดบน TradingView"
   },
   "tool": {
     "back": "เครื่องมือทั้งหมด",
     "by": "โดย Thiranat",
     "tended": "ตรวจทานล่าสุด",
+    "soonTitle": "ยังไม่ได้เผยแพร่บน TradingView",
+    "soonBefore": "หน้านี้อธิบาย “",
+    "soonAfter": "” ซึ่งอยู่ระหว่างเตรียมเผยแพร่ จะเปิดให้ใช้ฟรีแบบ open-source และลิงก์จะขึ้นตรงนี้เมื่อสคริปต์เผยแพร่แล้ว",
+    "settingsNoteSoon": "ค่าเริ่มต้นและช่วงค่าจากซอร์สโค้ดของสคริปต์ เวอร์ชัน {v} ซึ่งยังไม่ได้เผยแพร่บน TradingView",
     "openOnTv": "เปิดบน TradingView",
     "imgAlt": "ค่าที่อ่านได้จาก {name} บนชาร์ต TradingView ตัวอย่าง (เป็นภาพประกอบเท่านั้น)",
     "caption": "เป็นภาพประกอบเท่านั้น ใช้ข้อมูลในอดีต ไม่ใช่ไอเดียการเทรด ชาร์ตโดย TradingView",

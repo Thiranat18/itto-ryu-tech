@@ -47,25 +47,44 @@ const groups = ref.settings.reduce<{ name: string; rows: typeof ref.settings }[]
 
   <aside class="tile tile-ink rows-2 aside" aria-label={copy.asideLabel}>
     <p class="ink-label">{copy.asideLabel}</p>
-    <ExternalLink class="btn btn-light" href={indicator.url} data-event="tv_click" data-tool={indicator.slug}
-      >{copy.openOnTv}</ExternalLink
-    >
-    <p class="listed">
-      {copy.listedBefore}{tvName}<span class="nowrap">{tvTag}</span>{copy.listedAfter}{' '}
-      {indicator.access === 'Open-source' ? copy.freeOpen : copy.freeProtected}
-    </p>
-    <hr />
-    <div class="stack-s">
-      <h2>{copy.talkTitle}</h2>
-      <p>{copy.talkText}</p>
-      <p>
-        <ExternalLink class="text-link" href={indicator.url} data-event="tv_click" data-tool={indicator.slug}
-          >{copy.commentsLink}</ExternalLink
-        >
-      </p>
-      <p class="quiet">{copy.reply}</p>
-    </div>
-    <p class="quiet">{copy.shareRule}</p>
+    {
+      indicator.url ? (
+        <>
+          <ExternalLink class="btn btn-light" href={indicator.url} data-event="tv_click" data-tool={indicator.slug}>
+            {copy.openOnTv}
+          </ExternalLink>
+          <p class="listed">
+            {copy.listedBefore}
+            {tvName}
+            <span class="nowrap">{tvTag}</span>
+            {copy.listedAfter} {indicator.access === 'Open-source' ? copy.freeOpen : copy.freeProtected}
+          </p>
+          <hr />
+          <div class="stack-s">
+            <h2>{copy.talkTitle}</h2>
+            <p>{copy.talkText}</p>
+            <p>
+              <ExternalLink class="text-link" href={indicator.url} data-event="tv_click" data-tool={indicator.slug}>
+                {copy.commentsLink}
+              </ExternalLink>
+            </p>
+            <p class="quiet">{copy.reply}</p>
+          </div>
+          <p class="quiet">{copy.shareRule}</p>
+        </>
+      ) : (
+        <>
+          <h2>{copy.soonTitle}</h2>
+          <p class="listed">
+            {copy.soonBefore}
+            {tvName}
+            <span class="nowrap">{tvTag}</span>
+            {copy.soonAfter}
+          </p>
+          <hr />
+        </>
+      )
+    }
     <div class="stack-s">
       <p class="quiet">{copy.followText}</p>
       <p>
@@ -228,7 +247,7 @@ const groups = ref.settings.reduce<{ name: string; rows: typeof ref.settings }[]
           }
         </table>
       </div>
-      <p class="guide-note">{fill(copy.settingsNote, { v: ref.version })}</p>
+      <p class="guide-note">{fill(indicator.url ? copy.settingsNote : copy.settingsNoteSoon, { v: ref.version })}</p>
     </details>
   </section>
 
@@ -245,10 +264,19 @@ const groups = ref.settings.reduce<{ name: string; rows: typeof ref.settings }[]
       }
     </dl>
     <p class="care">
-      {copy.tended} <time datetime={indicator.tended}>{tended}</time> · {copy.unclear}{' '}
-      <ExternalLink class="text-link" href={indicator.url} data-event="tv_click" data-tool={indicator.slug}
-        >{copy.askComments}</ExternalLink
-      > · {copy.edu}
+      {copy.tended} <time datetime={indicator.tended}>{tended}</time> ·{' '}
+      {
+        indicator.url && (
+          <>
+            {copy.unclear}{' '}
+            <ExternalLink class="text-link" href={indicator.url} data-event="tv_click" data-tool={indicator.slug}>
+              {copy.askComments}
+            </ExternalLink>{' '}
+            ·{' '}
+          </>
+        )
+      }
+      {copy.edu}
     </p>
   </section>
 

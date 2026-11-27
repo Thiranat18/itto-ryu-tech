@@ -64,7 +64,16 @@ const pad = (n: number) => String(n).padStart(2, '0');
           </div>
           <div class="row-act">
             <a class="text-link" href={localize(lang, `/tools/${t.slug}`)}>{copy.viewTool}<span class="sr-only">: {t.name}</span></a>
-            <ExternalLink class="tv" href={t.url}>{copy.openOnTv}<span class="sr-only">: {t.name}</span></ExternalLink>
+            {
+              t.url ? (
+                <ExternalLink class="tv" href={t.url}>
+                  {copy.openOnTv}
+                  <span class="sr-only">: {t.name}</span>
+                </ExternalLink>
+              ) : (
+                <span class="tv">{copy.soon}</span>
+              )
+            }
           </div>
         </li>
       ))
