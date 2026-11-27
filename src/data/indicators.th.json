@@ -159,11 +159,11 @@
    "Dashboard: regime, ขา, ระดับ MFE และ MAE ของ 30m, 1H, 4H, 1D, 1W"
   ],
   "manual": {
-   "title": "คู่มือการใช้งาน (ภาษาอังกฤษ)",
-   "summary": "วิธีอ่านเส้นและ label สิ่งที่เปลี่ยนเมื่อขาวิ่งสวน regime ตาราง MTF และตารางรายละเอียด การตั้งค่าทุกข้อ นิยามที่ใช้คำนวณ ข้อควรรู้เมื่อใช้กับ asset อื่น และข้อจำกัด รวม 10 หน้า พร้อมตัวอย่างชาร์ต SET50 futures และทองคำ ตัวไฟล์ PDF เป็นภาษาอังกฤษ",
-   "pdf": "/guides/mfe-mae-regime-distances-guide.pdf",
-   "sizeKB": 1787,
-   "cover": "/guides/mfe-mae-regime-distances-guide.jpg",
+   "title": "คู่มือการใช้งาน",
+   "summary": "วิธีอ่านเส้นและ label สิ่งที่เปลี่ยนเมื่อขาวิ่งสวน regime ตาราง MTF และตารางรายละเอียด การตั้งค่าทุกข้อ นิยามที่ใช้คำนวณ ข้อควรรู้เมื่อใช้กับ asset อื่น และข้อจำกัด รวม 10 หน้า พร้อมตัวอย่างชาร์ต SET50 futures และทองคำ",
+   "pdf": "/guides/mfe-mae-regime-distances-guide-th.pdf",
+   "sizeKB": 1768,
+   "cover": "/guides/mfe-mae-regime-distances-guide-th.jpg",
    "principles": [
     "เข้าใจ MFE และ MAE ก่อน ระดับเหล่านี้คือไม้บรรทัดวัดระยะ ไม่ใช่จุดเข้า เป้าหมาย หรือ stop",
     "คอลัมน์ซ้าย: ระดับในทิศทางของขา วัดจากจุด swing ของขา คอลัมน์ขวา: ระดับฝั่งสวน วัดจาก leg low หรือ leg high",
