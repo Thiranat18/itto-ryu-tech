@@ -77,8 +77,8 @@ export type Manual = {
   presetsLabel?: string;
 };
 
-// Scripts published publicly on TradingView, plus mfe-mae-regime-distances, added before publication at the owner's
-// request (2026-11-27): it has no url until the script is public. No test status or performance figures (owner's decision).
+// Only scripts published publicly on TradingView. A tool added ahead of publication can leave url out; its page then
+// shows a "Not on TradingView yet" note. No test status or performance figures (owner's decision).
 export const indicators: Indicator[] = [
   {
     slug: 'ichimoku-itto',
@@ -260,10 +260,33 @@ export const indicators: Indicator[] = [
     howToUse:
       'Study the MFE and MAE concept first; the tool is written for people who already work with it. Decide direction and timing with your own method, then read the levels as a ruler for distance: how far similar moves went in the past, and where the running leg stands against that history. A label such as "MFE P50 · 50%" means half of past cases travelled at least that far within H bars; a ✓ marks a level already reached. A leg beyond P75 has gone further than three quarters of past cases, which describes the leg and does not say it is over. In the dashboard, compare rows to see whether a move on a small timeframe is still inside the usual rebound or pullback of a larger one. Swings, regime and statistics use closed bars; levels measured from the leg\'s extreme move when the leg makes a new extreme.',
     access: 'Open-source',
+    url: 'https://www.tradingview.com/script/gWy2wUqn-MFE-MAE-Regime-Distances-by-Itto-Ryu/',
     image: '/indicators/mfe-mae-regime-distances.jpg',
     imageWidth: 1600,
     imageHeight: 864,
     tended: '2026-11-27',
+    manual: {
+      title: 'User Guide',
+      summary:
+        'How to read the lines and labels, what changes when the leg runs against the regime, the MTF table and the detail table, every setting, the definitions behind the numbers, notes for other assets and the limitations. Ten pages with chart examples on SET50 futures and gold.',
+      pdf: '/guides/mfe-mae-regime-distances-guide.pdf',
+      pages: 10,
+      size1787: 1787,
+      cover: '/guides/mfe-mae-regime-distances-guide.jpg',
+      principles: [
+        'Know MFE and MAE first. The levels are a ruler for distance, not entries, targets or stops.',
+        'Left column: levels in the direction of the leg, from its swing point. Right column: levels against it, from the leg low or high.',
+        'P50 · 50% means half of past cases went at least that far within H bars. A share of past cases, not a probability.',
+        'When the leg runs against the regime, only the names change: Rebound or Pullback (MAE) and Resume (MFE).',
+        'Everything is read on closed bars, from the history loaded on the chart. Few cases give rough values.',
+      ],
+      presetsLabel: 'Reference levels from',
+      presets: [
+        { name: 'Swing point · MFE', values: 'default · moves from past swings within H bars' },
+        { name: 'Swing point · leg end', values: 'where past legs of this length ended' },
+        { name: 'Last close', values: 'classic MFE / MAE by regime' },
+      ],
+    },
     settings: [
       { name: 'Holding bars (H)', value: '10', effect: 'Window, in bars, in which every excursion is measured' },
       { name: 'ADX threshold', value: '25', effect: 'ADX above it with +DI or -DI leading is Trend up or Trend down; at or below it is Sideways' },
