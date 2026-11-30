@@ -228,9 +228,9 @@
     "note": "ทั้งสองโหมดให้ Score, Zone, Trend, แถว timeframe และองค์ประกอบคลาสสิกเหมือนกัน เติม full ท้ายคำสั่งใดก็ได้"
   },
   "presets": [
-    { "name": "Classic", "values": "9 / 26 / 52 / 26", "use": "ค่าเริ่มต้น" },
-    { "name": "5-Day Week", "values": "7 / 22 / 44 / 22", "use": "ตลาดที่เปิด 5 วันต่อสัปดาห์" },
-    { "name": "Crypto", "values": "20 / 60 / 120 / 30", "use": "ตลาดที่เปิด 24/7" }
+    { "name": "Classic", "values": "9 / 26 / 52 / 26", "use": "ค่าเริ่มต้น: ทุกชาร์ตที่ต่ำกว่า Daily และตลาด 5 วันตั้งแต่ Daily ขึ้นไป" },
+    { "name": "5-Day Week", "values": "7 / 22 / 44 / 22", "use": "ใช้เทียบเพิ่มสำหรับตลาด 5 วัน ตั้งแต่ Daily ขึ้นไป" },
+    { "name": "Crypto", "values": "20 / 60 / 120 / 30", "use": "ตลาดที่เปิด 24/7 ตั้งแต่ Daily ขึ้นไป" }
   ],
   "liveBar": "เหมือน indicator คือแถว 1H / 4H / D / W ใช้แท่งล่าสุดที่ปิดแล้วของแต่ละ timeframe ส่วน Score, Zone, Kumo และ Trend ใช้แท่งปัจจุบัน ค่าที่อ่านระหว่างแท่งยังไม่ปิดอาจเปลี่ยนได้",
   "otherInputs": "เปลี่ยน input อื่นไว้ (Kijun slope, Strong threshold, Chop band, magnet)? ตั้งค่าเดียวกันใน config.yaml หรือบอกในคำสั่ง",

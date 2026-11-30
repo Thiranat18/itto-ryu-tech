@@ -61,7 +61,7 @@ const SKILLS = [
     /** The indicator the skill reads, by its /tools slug. */
     companion: 'ichimoku-itto',
     zip: { href: '/ai-lab/ichimoku-itto-read-en.zip', sizeKB: 49 },
-    guide: { href: '/ai-lab/ichimoku-itto-read-user-guide.pdf', cover: '/ai-lab/ichimoku-itto-read-guide-cover.jpg', pages: 9, sizeKB: 295 } as Guide | undefined,
+    guide: { href: '/ai-lab/ichimoku-itto-read-user-guide.pdf', cover: '/ai-lab/ichimoku-itto-read-guide-cover.jpg', pages: 9, sizeKB: 445 } as Guide | undefined,
     /** Sample report sections the reel rotates through: price levels are cut out of every image. */
     reel: [
       ...reelFor(ITTO_SECTIONS, 'OANDA:XAUUSD', 'ichimoku-itto-read-en OANDA:XAUUSD full', 'Classic', '2026-10-23', 'xau', [749, 405, 392]),
