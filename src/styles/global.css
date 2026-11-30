@@ -943,3 +943,12 @@ a.tile-fill:hover{background:var(--kinari-2)}
 @media (max-width:900px){
   .p-home::before{inset:0;opacity:.7}
 }
+
+/* ---------- book companion ---------- */
+.book-sub{font-family:var(--serif);font-size:clamp(20px, 1.9vw, 26px);line-height:1.45;margin-top:14px}
+.p-book .page-title .actions{margin-top:28px}
+.p-book .row .meta{margin-top:0}
+.book-note{font-size:15px;color:var(--usuzumi)}
+@media (max-width:600px){
+  .p-book .btn{width:100%;height:auto;min-height:52px;padding:12px 18px;white-space:normal;justify-content:center;text-align:center}
+}

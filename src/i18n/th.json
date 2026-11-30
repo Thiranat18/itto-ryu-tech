@@ -261,6 +261,33 @@
     "discText": "Indicator ใช้อธิบายสภาวะตลาด ไม่ได้ทำนายราคา",
     "discLink": "อ่านข้อจำกัดความรับผิดชอบฉบับเต็ม"
   },
+  "book": {
+    "pageTitle": "คู่มือตั้งค่า Toolbox · Itto-ryu",
+    "description": "คู่มือตั้งค่าฟรีสำหรับ indicator 6 ตัวของ Itto-ryu บน TradingView ที่ใช้ในหนังสือ Trader from Novice to Pro, Part 1: วิธีเพิ่มลงชาร์ต การตั้งค่า และวิธีอ่าน",
+    "kicker": "คู่มือประกอบหนังสือ",
+    "h1Html": "<span class=\"nowrap\">คู่มือตั้งค่า</span> Toolbox",
+    "subtitle": "สำหรับผู้อ่าน Trader from Novice to Pro, Part 1",
+    "lede": "Indicator ฟรี 6 ตัวของ Itto-ryu บน TradingView: วิธีเพิ่มลงชาร์ต ค่าที่ใช้ในหนังสือ และวิธีอ่าน",
+    "download": "ดาวน์โหลดคู่มือตั้งค่า (PDF ภาษาอังกฤษ 9 หน้า)",
+    "addTitle": "เพิ่ม indicator ใน 1 นาที",
+    "addStepsHtml": [
+      "เปิดชาร์ตบน TradingView",
+      "คลิก Indicators",
+      "ค้นหาชื่อเครื่องมือ (ผู้เขียน: <span class=\"nowrap\">ITTO-RYU</span>)",
+      "เพิ่มลงในชาร์ต"
+    ],
+    "chapter": "ใช้ในบทที่ {list}",
+    "chapters": "ใช้ในบทที่ {list}",
+    "purposes": {
+      "ichimoku-itto": "Ichimoku แบบดั้งเดิม พร้อม score เดียวจากเกณฑ์ 5 ข้อ",
+      "auto-market-structure-liquidity": "ระบุ BOS และ CHoCH พร้อมวาดระดับ Protected",
+      "ema-trend-dashboard": "EMA 5 เส้น แบ่ง trend เป็น 4 ระยะ",
+      "macd-trend-phase-mtf": "phase ของ momentum จาก PPO บน 4 timeframe",
+      "mfe-mae-regime-distances": "ในอดีตขาราคาไปได้ไกลแค่ไหน และย้อนกลับมาเท่าไร แยกตาม regime",
+      "auto-swing-trade-setup": "entry zone พร้อม stop จาก ATR และระดับ R"
+    },
+    "note": "เพื่อการศึกษาเท่านั้น ไม่ใช่คำแนะนำการลงทุน เครื่องมือใช้อธิบายสภาวะตลาด ไม่ได้พยากรณ์ราคาหรือส่งคำสั่งซื้อขาย"
+  },
   "disclaimer": {
     "title": "ข้อจำกัดความรับผิดชอบ",
     "description": "ข้อจำกัดความรับผิดชอบของ Itto-Ryu Tech: เพื่อการศึกษาเท่านั้น ไม่ใช่คำแนะนำการลงทุน",
