@@ -474,7 +474,7 @@ a.tile-fill:hover{background:var(--kinari-2)}
 }
 /* Without JavaScript the links stay in the bar, so let them wrap onto their own line. */
 @media (max-width:600px){
-  html:not(.js) .rail-end{flex-basis:100%;justify-content:space-between;margin-top:10px}
+  html:not(.js) .rail-end{flex-basis:100%;flex-wrap:wrap;justify-content:space-between;margin-top:10px}
 }
 /* Small phones: only the other language beside the Menu button. */
 @media (max-width:400px){
@@ -631,6 +631,10 @@ a.tile-fill:hover{background:var(--kinari-2)}
 }
 @media (min-width:901px) and (min-height:720px) and (max-height:819px){
   .story-rail{height:200px}
+  /* Room for the chapter list and five links. */
+  .js-scrolly .p-home .rail{padding:24px 0}
+  .p-home .rail-nav{gap:8px}
+  .p-home .rail-end{gap:14px}
   .js-scrolly .philo{padding-top:32px;padding-bottom:32px}
   .js-scrolly .philo .body{margin-top:16px}
   .js-scrolly .practice{margin-top:24px;gap:12px}
