@@ -9,6 +9,8 @@ import { LANGS, fill, langOf, localize, pageIn, t } from '../i18n';
 
 interface Props {
   title?: string;
+  /** The whole <title>, for a page that does not end in the site name. */
+  pageTitle?: string;
   description?: string;
   image?: string;
   bodyClass?: string;
@@ -20,7 +22,7 @@ const site = 'ITTO RYU TECH';
 const path = Astro.url.pathname;
 const lang = langOf(path);
 const ui = t(lang);
-const { title, description = ui.site.description, image = '/og.png', bodyClass, translated = true } = Astro.props;
+const { title, pageTitle: wholeTitle, description = ui.site.description, image = '/og.png', bodyClass, translated = true } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const ogImage = new URL(image, Astro.site);
 const jsonLd = {
@@ -37,7 +39,7 @@ const jsonLd = {
     sameAs: [TV_PROFILE, OWNER.github],
   },
 };
-const pageTitle = title ? `${title} · ${site}` : site;
+const pageTitle = wholeTitle ?? (title ? `${title} · ${site}` : site);
 const home = localize(lang, '/');
 
 const nav = [

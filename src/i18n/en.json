@@ -235,6 +235,33 @@
     "discText": "Indicators describe market conditions; they do not predict prices.",
     "discLink": "Read the full disclaimer"
   },
+  "book": {
+    "pageTitle": "Toolbox Set-up Guide · Itto-ryu",
+    "description": "Free set-up guide for the six TradingView indicators by Itto-ryu used in Trader from Novice to Pro, Part 1: how to add them, set them and read them.",
+    "kicker": "BOOK COMPANION",
+    "h1Html": "Toolbox <span class=\"nowrap\">Set-up</span> Guide",
+    "subtitle": "For readers of Trader from Novice to Pro, Part 1",
+    "lede": "Six free TradingView indicators by Itto-ryu: how to add them, which settings the book uses, and how to read them.",
+    "download": "Download the set-up guide (PDF, 9 pages)",
+    "addTitle": "Add an indicator in one minute",
+    "addStepsHtml": [
+      "Open a chart on TradingView.",
+      "Click Indicators.",
+      "Search the name (author: <span class=\"nowrap\">ITTO-RYU</span>).",
+      "Add it to the chart."
+    ],
+    "chapter": "Used in chapter {list}",
+    "chapters": "Used in chapters {list}",
+    "purposes": {
+      "ichimoku-itto": "Classic Ichimoku plus one score built from five checks.",
+      "auto-market-structure-liquidity": "Labels BOS and CHoCH and draws the Protected level.",
+      "ema-trend-dashboard": "Five EMAs, the trend placed in one of four stages.",
+      "macd-trend-phase-mtf": "PPO-based momentum phases across four timeframes.",
+      "mfe-mae-regime-distances": "How far a leg has historically run, and how far it came back, by regime.",
+      "auto-swing-trade-setup": "Entry zones, an ATR-based stop and R levels."
+    },
+    "note": "Education only, not investment advice. The tools describe market conditions; they do not forecast prices or place orders."
+  },
   "disclaimer": {
     "title": "Disclaimer",
     "description": "Itto-Ryu Tech disclaimer: education only, not investment advice.",

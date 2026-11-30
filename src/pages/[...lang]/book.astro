@@ -1,0 +1,85 @@
+---
+// Companion page for the ebook. It is in KDP Select, so this page never carries book content: set-up guides only,
+// with no sign-up and no tracking beyond what Layout already loads.
+import Layout from '../../layouts/Layout.astro';
+import ExternalLink from '../../components/ExternalLink.astro';
+import { indicatorsIn } from '../../data/indicators';
+import { LANGS, fill, langOf, langParam, localize, t } from '../../i18n';
+
+export function getStaticPaths() {
+  return LANGS.map((lang) => ({ params: { lang: langParam(lang) } }));
+}
+
+const lang = langOf(Astro.url.pathname);
+const copy = t(lang).book;
+const labels = t(lang).tools;
+const indicators = indicatorsIn(lang);
+
+// Names as printed in the book; links come from the tool data.
+const tools = (
+  [
+    { slug: 'ichimoku-itto', name: 'Ichimoku Itto', chapters: [21, 22, 33] },
+    { slug: 'auto-market-structure-liquidity', name: 'Auto Market Structure & Liquidity', chapters: [13, 14, 26, 28] },
+    { slug: 'ema-trend-dashboard', name: 'EMA Trend Dashboard', chapters: [17] },
+    { slug: 'macd-trend-phase-mtf', name: 'MACD Trend Phase MTF', chapters: [19, 29] },
+    { slug: 'mfe-mae-regime-distances', name: 'MFE MAE Regime Distances', chapters: [23, 24] },
+    { slug: 'auto-swing-trade-setup', name: 'Auto Swing Trade Set Up', chapters: [30, 31, 33] },
+  ] as const
+).map((tool) => {
+  const indicator = indicators.find((i) => i.slug === tool.slug);
+  if (!indicator) throw new Error(`/book: no tool ${tool.slug} in indicators.ts`);
+  return { ...tool, url: indicator.url };
+});
+---
+
+<Layout pageTitle={copy.pageTitle} description={copy.description} bodyClass="p-book">
+  <header class="tile tile-fill tile-big span-4 page-title">
+    <p class="crumb"><span lang="ja">一刀流</span> · {copy.kicker}</p>
+    <h1 set:html={copy.h1Html} />
+    <p class="book-sub">{copy.subtitle}</p>
+    <span class="cut" aria-hidden="true"></span>
+    <p class="lede">{copy.lede}</p>
+    <div class="actions">
+      <a class="btn btn-primary" href="/book/Itto-ryu_Toolbox_Setup-Guide.pdf" download target="_blank" rel="noopener">
+        {copy.download}<span class="sr-only"> {t(lang).site.newTab}</span>
+      </a>
+      {/* Amazon listing: add the link here once the book is live.
+      <ExternalLink class="btn btn-ghost" href="AMAZON_LISTING_URL">View the book on Amazon</ExternalLink>
+      */}
+    </div>
+  </header>
+
+  <section class="tile tile-line span-4 guide" aria-labelledby="add">
+    <h2 id="add">{copy.addTitle}</h2>
+    <ol class="manual-steps">{copy.addStepsHtml.map((step) => <li set:html={step} />)}</ol>
+  </section>
+
+  <ul class="rows">
+    {
+      tools.map((tool) => (
+        <li class="tile tile-fill row">
+          <div class="meta">
+            <span class="cat">
+              {fill(tool.chapters.length > 1 ? copy.chapters : copy.chapter, { list: tool.chapters.join(', ') })}
+            </span>
+          </div>
+          <h2>{tool.name}</h2>
+          <p>{copy.purposes[tool.slug]}</p>
+          <div class="row-act">
+            <a class="text-link" href={localize(lang, `/tools/${tool.slug}`)}>
+              {labels.viewTool}<span class="sr-only">: {tool.name}</span>
+            </a>
+            {tool.url && (
+              <ExternalLink class="tv" href={tool.url}>
+                {labels.openOnTv}
+                <span class="sr-only">: {tool.name}</span>
+              </ExternalLink>
+            )}
+          </div>
+        </li>
+      ))
+    }
+  </ul>
+
+  <p class="span-4 book-note">{copy.note}</p>
+</Layout>
