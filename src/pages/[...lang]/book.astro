@@ -1,8 +1,10 @@
 ---
-// Companion page for the ebook. It is in KDP Select, so this page never carries book content: set-up guides only,
-// with no sign-up and no tracking beyond what Layout already loads.
+// Companion page for the ebook. It is in KDP Select, so this page never carries book content: the cover, the blurb and
+// set-up guides only,// with no sign-up and no tracking beyond what Layout already loads.
 import Layout from '../../layouts/Layout.astro';
+import BookPromo from '../../components/BookPromo.astro';
 import ExternalLink from '../../components/ExternalLink.astro';
+import { BOOK } from '../../config/book';
 import { indicatorsIn } from '../../data/indicators';
 import { LANGS, fill, langOf, langParam, localize, t } from '../../i18n';
 
@@ -32,8 +34,10 @@ const tools = (
 });
 ---
 
-<Layout pageTitle={copy.pageTitle} description={copy.description} bodyClass="p-book">
-  <header class="tile tile-fill tile-big span-4 page-title">
+<Layout pageTitle={copy.pageTitle} description={copy.description} image={BOOK.ogImagePath} bodyClass="p-book">
+  <BookPromo page="book" />
+
+  <header id="guide" class="tile tile-fill tile-big span-4 page-title">
     <p class="crumb"><span lang="ja">一刀流</span> · {copy.kicker}</p>
     <h1 set:html={copy.h1Html} />
     <p class="book-sub">{copy.subtitle}</p>
@@ -43,9 +47,6 @@ const tools = (
       <a class="btn btn-primary" href="/book/Itto-ryu_Toolbox_Setup-Guide.pdf" download target="_blank" rel="noopener">
         {copy.download}<span class="sr-only"> {t(lang).site.newTab}</span>
       </a>
-      {/* Amazon listing: add the link here once the book is live.
-      <ExternalLink class="btn btn-ghost" href="AMAZON_LISTING_URL">View the book on Amazon</ExternalLink>
-      */}
     </div>
   </header>
 

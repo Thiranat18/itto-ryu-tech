@@ -1,0 +1,57 @@
+---
+// The ebook tile: first on Home (where it links to /book) and on /book (where it links down to the set-up guide).
+import type { ImageMetadata } from 'astro';
+import { Image } from 'astro:assets';
+import ExternalLink from './ExternalLink.astro';
+import { BOOK } from '../config/book';
+import { fill, langOf, localize, t } from '../i18n';
+
+interface Props {
+  page: 'home' | 'book';
+}
+
+const { page } = Astro.props;
+const lang = langOf(Astro.url.pathname);
+const copy = t(lang).book.promo;
+// Imported, not linked, so Astro resizes the cover at build time.
+const covers = import.meta.glob<{ default: ImageMetadata }>('/public/book/cover-*.jpg', { eager: true });
+const cover = covers[`/public${BOOK.coverPath}`]?.default;
+if (!cover) throw new Error(`BookPromo: no cover at public${BOOK.coverPath}`);
+---
+
+<section class="tile tile-fill span-4 promo" aria-labelledby="promo-title">
+  <Image
+    class="promo-cover"
+    src={cover}
+    alt={fill(copy.coverAlt, { title: BOOK.title, subtitle: BOOK.subtitle, author: BOOK.author })}
+    width={320}
+    height={512}
+    widths={[320, 480, 640, 960]}
+    sizes="(max-width: 900px) 220px, 320px"
+    quality={90}
+    priority
+  />
+  <div class="promo-text">
+    <p class="promo-eyebrow">{copy.eyebrow}</p>
+    <h2 id="promo-title" lang="en">{BOOK.title}</h2>
+    <p class="promo-sub" lang="en">{BOOK.subtitle}</p>
+    {page === 'book' && <p class="promo-by">{fill(copy.byline, { author: BOOK.author, n: BOOK.pages })}</p>}
+    <p class="lede" lang="en">{BOOK.blurb}</p>
+    <div class="actions">
+      {
+        BOOK.amazonUrl ? (
+          <ExternalLink class="btn btn-primary" href={BOOK.amazonUrl}>{copy.get}</ExternalLink>
+        ) : (
+          <button class="btn btn-soon" type="button" disabled>{copy.soon}</button>
+        )
+      }
+      {
+        page === 'home' ? (
+          <a class="btn btn-ghost" href={localize(lang, '/book')}>{copy.about}</a>
+        ) : (
+          <a class="btn btn-ghost" href="#guide">{copy.guide}</a>
+        )
+      }
+    </div>
+  </div>
+</section>

@@ -237,6 +237,15 @@
     "discLink": "Read the full disclaimer"
   },
   "book": {
+    "promo": {
+      "eyebrow": "NEW · KINDLE EBOOK",
+      "coverAlt": "Book cover: {title}. {subtitle}, by {author}. A white fox sits beside a candlestick chart.",
+      "byline": "{author} · Kindle eBook · {n} pages",
+      "get": "Get it on Amazon Kindle",
+      "soon": "Coming to Kindle this week",
+      "about": "About the book",
+      "guide": "Toolbox Set-up Guide"
+    },
     "pageTitle": "Toolbox Set-up Guide · Itto-ryu",
     "description": "Free set-up guide for the six TradingView indicators by Itto-ryu used in Trader from Novice to Pro, Part 1: how to add them, set them and read them.",
     "kicker": "BOOK COMPANION",
