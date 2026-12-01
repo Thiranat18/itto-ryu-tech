@@ -228,9 +228,9 @@
     "note": "Both modes give the same Score, Zone, Trend, timeframe rows and classic components. Add full to any command."
   },
   "presets": [
-    { "name": "Classic", "values": "9 / 26 / 52 / 26", "use": "Default" },
-    { "name": "5-Day Week", "values": "7 / 22 / 44 / 22", "use": "Markets that trade 5 days a week" },
-    { "name": "Crypto", "values": "20 / 60 / 120 / 30", "use": "24/7 markets" }
+    { "name": "Classic", "values": "9 / 26 / 52 / 26", "use": "Default: all charts below Daily, and 5-day markets on Daily and above" },
+    { "name": "5-Day Week", "values": "7 / 22 / 44 / 22", "use": "Optional cross-check for 5-day markets, Daily and above" },
+    { "name": "Crypto", "values": "20 / 60 / 120 / 30", "use": "24/7 markets, Daily and above" }
   ],
   "liveBar": "Like the indicator, the 1H / 4H / D / W rows use each timeframe's latest closed bar, while Score, Zone, Kumo and Trend use the live bar. A reading taken mid-bar can change before the bar closes.",
   "otherInputs": "Changed other inputs (Kijun slope, Strong threshold, Chop band, magnets)? Set the same values in config.yaml, or say them in the request.",

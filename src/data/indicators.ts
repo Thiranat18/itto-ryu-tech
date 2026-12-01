@@ -149,7 +149,7 @@ export const indicators: Indicator[] = [
       },
       {
         q: 'Which timeframe was Ichimoku designed for, and what do the presets mean?',
-        a: 'Ichimoku was designed for the daily chart. There, the Classic lengths 9, 26 and 52 match about 1.5 weeks, 1 month and 2 months of a 6-day trading week. The 5-Day Week preset (7/22/44) is for markets that trade five days a week, and Crypto (20/60/120) for markets that trade 24/7. On intraday charts the lengths are plain bar counts. No timeframe is claimed to be more accurate.',
+        a: 'Ichimoku was designed for the daily chart. There, the Classic lengths 9, 26 and 52 match about 1.5 weeks, 1 month and 2 months of a 6-day trading week. On Daily and above, 5-day markets use Classic, with 5-Day Week (7/22/44) as an optional cross-check, and 24/7 markets use Crypto (20/60/120). Below Daily, every market uses Classic, and the lengths are plain bar counts. No timeframe is claimed to be more accurate.',
       },
       {
         q: 'What does CHOP ZONE · NO ACTION mean?',
