@@ -1,0 +1,40 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import LeadMagnetForm from '../../components/LeadMagnetForm.astro';
+import { GUIDE_TITLE } from '../../config/lead';
+---
+
+<Layout
+  title={`${GUIDE_TITLE}: free guide`}
+  description="A free 9-page guide to reading Ichimoku: the five lines, the cloud and a five-step routine. Education only."
+  translated={false}
+>
+  <header class="tile tile-fill tile-big span-4 page-title">
+    <p class="crumb"><span lang="ja">一目均衡表</span> · Free guide</p>
+    <h1>{GUIDE_TITLE}</h1>
+    <span class="cut" aria-hidden="true"></span>
+    <p class="lede">A 9-page PDF on reading an Ichimoku chart, one question at a time.</p>
+  </header>
+
+  <section class="tile tile-line span-2" aria-labelledby="inside">
+    <h2 id="inside">What's inside</h2>
+    <ul class="guide-points">
+      <li>The five lines and the cloud, each explained by the question it answers.</li>
+      <li>A five-step reading routine that works in the same order on every chart.</li>
+      <li>How Ichimoku Itto sums up the reading in one score, plus common mistakes and a practice worksheet.</li>
+    </ul>
+    <p class="guide-edu">Education only. Not investment advice.</p>
+  </section>
+
+  <section class="tile tile-fill span-2" aria-labelledby="get">
+    <h2 id="get">Get the free guide</h2>
+    <LeadMagnetForm source="guide-ichimoku" />
+  </section>
+</Layout>
+
+<style>
+  .lede{padding-top:24px}
+  h2{margin-bottom:20px;font-family:var(--serif);font-size:28px;font-weight:500}
+  .guide-points{display:grid;gap:14px;padding-left:20px;list-style:disc}
+  .guide-edu{margin-top:24px;color:var(--usuzumi);font-size:15px}
+</style>

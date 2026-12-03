@@ -1,0 +1,30 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { GUIDE_TITLE } from '../../config/lead';
+import { verify } from '../../lib/token';
+
+export const prerender = false;
+
+const access = verify('download', Astro.cookies.get('guide')?.value);
+if (!access || access.expired) return Astro.redirect('/guide/ichimoku', 303);
+Astro.response.headers.set('Cache-Control', 'private, no-store');
+Astro.response.headers.set('X-Robots-Tag', 'noindex');
+---
+
+<Layout title="Your guide is ready" translated={false}>
+  <header class="tile tile-fill tile-big span-4 page-title">
+    <p class="crumb">Email confirmed</p>
+    <h1>Thank you.</h1>
+    <span class="cut" aria-hidden="true"></span>
+    <p class="lede">{GUIDE_TITLE} is ready. This download works for one hour; after that, you can request a new link.</p>
+    <div class="actions thanks-act">
+      <a class="btn btn-primary" href="/api/guide" download>Download the guide (PDF)</a>
+    </div>
+    <p>Education only. Not investment advice.</p>
+  </header>
+</Layout>
+
+<style>
+  .lede{padding-top:24px}
+  .thanks-act{margin:28px 0 20px}
+</style>
