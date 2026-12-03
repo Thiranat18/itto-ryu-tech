@@ -2,6 +2,7 @@
 // Home as a six-chapter scroll story: 序 Open · 道 Ways · 智 AI-Lab · 具 Tools · 心 Practice · 結 Close.
 // The HTML is the finished page; src/scripts/scrolly.ts animates it when GSAP has loaded and motion is allowed.
 import Layout from '../../layouts/Layout.astro';
+import BookPromo from '../../components/BookPromo.astro';
 import ExternalLink from '../../components/ExternalLink.astro';
 import ToolDiagram from '../../components/ToolDiagram.astro';
 import Phrases from '../../components/Phrases.astro';
@@ -11,6 +12,7 @@ import bonsaiScroll from '../../assets/bonsai-scroll.svg?raw';
 import brushGrow from '../../assets/kanji/brush-grow.svg?raw';
 import brushCut from '../../assets/kanji/brush-cut.svg?raw';
 import brushWait from '../../assets/kanji/brush-wait.svg?raw';
+import { BOOK } from '../../config/book';
 import { indicatorsIn, TV_PROFILE } from '../../data/indicators';
 import { skillsIn } from '../../data/skills';
 import { LANGS, fill, label, langOf, langParam, localize, t } from '../../i18n';
@@ -35,7 +37,7 @@ const chapters = ['序', '道', '智', '具', '心', '結'].map((kanji, i) => ({
 const pad = (n: number) => String(n).padStart(2, '0');
 ---
 
-<Layout bodyClass="p-home">
+<Layout image={BOOK.ogImagePath} bodyClass="p-home">
   <div class="story-rail" slot="rail" aria-hidden="true">
     <div class="story-track"><i class="story-ink"></i></div>
     <ol class="story-chapters">
@@ -49,6 +51,9 @@ const pad = (n: number) => String(n).padStart(2, '0');
       }
     </ol>
   </div>
+
+  <!-- The book launch, above the story. When it ends, remove this and the image prop on Layout. -->
+  <BookPromo page="home" />
 
   <!-- 1 · 序 Open: the bonsai grows, one cut -->
   <section class="chapter ch-open" aria-labelledby="hero-title" data-chapter="open">
