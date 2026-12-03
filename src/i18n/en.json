@@ -239,10 +239,10 @@
   "book": {
     "promo": {
       "eyebrow": "NEW · KINDLE EBOOK",
-      "coverAlt": "Book cover: {title}. {subtitle}, by {author}. A white fox sits beside a candlestick chart.",
+      "coverAlt": "Cover of {title}, {subtitle} by {author}",
+      "meta": "Kindle eBook · {price} · Free with Kindle+",
       "byline": "{author} · Kindle eBook · {n} pages",
       "get": "Get it on Amazon Kindle",
-      "soon": "Coming to Kindle this week",
       "about": "About the book",
       "guide": "Toolbox Set-up Guide"
     },

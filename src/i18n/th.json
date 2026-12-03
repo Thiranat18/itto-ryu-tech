@@ -265,10 +265,10 @@
   "book": {
     "promo": {
       "eyebrow": "ใหม่ · KINDLE EBOOK",
-      "coverAlt": "ปกหนังสือ {title}. {subtitle} โดย {author} มีรูปจิ้งจอกขาวนั่งข้างกราฟแท่งเทียน",
+      "coverAlt": "ปกหนังสือ {title}, {subtitle} โดย {author}",
+      "meta": "Kindle eBook · {price} · อ่านฟรีกับ Kindle+",
       "byline": "{author} · Kindle eBook ภาษาอังกฤษ · {n} หน้า",
       "get": "ซื้อบน Amazon Kindle",
-      "soon": "พบกันบน Kindle สัปดาห์นี้",
       "about": "เกี่ยวกับหนังสือ",
       "guide": "คู่มือตั้งค่า Toolbox"
     },

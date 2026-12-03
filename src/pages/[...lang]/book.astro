@@ -1,6 +1,6 @@
 ---
 // Companion page for the ebook. It is in KDP Select, so this page never carries book content: the cover, the blurb and
-// set-up guides only,// with no sign-up and no tracking beyond what Layout already loads.
+// set-up guides only, with no sign-up and no tracking beyond what Layout already loads.
 import Layout from '../../layouts/Layout.astro';
 import BookPromo from '../../components/BookPromo.astro';
 import ExternalLink from '../../components/ExternalLink.astro';
@@ -16,6 +16,20 @@ const lang = langOf(Astro.url.pathname);
 const copy = t(lang).book;
 const labels = t(lang).tools;
 const indicators = indicatorsIn(lang);
+// schema.org Book for search engines; url points to the Amazon listing.
+const bookLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Book',
+  name: `${BOOK.title}: ${BOOK.subtitle}`,
+  author: { '@type': 'Person', name: BOOK.author },
+  publisher: { '@type': 'Organization', name: BOOK.publisher },
+  bookFormat: 'https://schema.org/EBook',
+  numberOfPages: BOOK.pages,
+  inLanguage: 'en',
+  description: BOOK.blurb,
+  image: new URL(BOOK.coverPath, Astro.site).href,
+  url: BOOK.amazonUrl,
+};
 
 // Names as printed in the book; links come from the tool data.
 const tools = (
@@ -36,6 +50,7 @@ const tools = (
 
 <Layout pageTitle={copy.pageTitle} description={copy.description} image={BOOK.ogImagePath} bodyClass="p-book">
   <BookPromo page="book" />
+  <script type="application/ld+json" set:html={JSON.stringify(bookLd)} />
 
   <header id="guide" class="tile tile-fill tile-big span-4 page-title">
     <p class="crumb"><span lang="ja">一刀流</span> · {copy.kicker}</p>
