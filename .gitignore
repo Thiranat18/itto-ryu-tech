@@ -15,7 +15,13 @@ pnpm-debug.log*
 
 # environment variables
 .env
-.env.production
+.env.*
+
+# Vercel build output and project link
+.vercel/
+
+# the gated guide is stored in the database, never in this public repo
+Ichimoku_in_One_Glance*.pdf
 
 # macOS-specific files
 .DS_Store
