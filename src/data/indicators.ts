@@ -332,7 +332,7 @@ export const indicators: Indicator[] = [
     category: 'Trend',
     summary: 'Which phase of the trend, across several timeframes.',
     howItWorks:
-      'Reads a PPO-normalised MACD on several timeframes. A slow timeframe sets the regime, a middle one defines the phase that tints the pane, and the chart timeframe tracks timing. A table lists the phase on four grid timeframes and weighs them into one consensus reading, MAJOR. Because it is measured in percentages, the same settings can be used on any instrument.',
+      'Reads a PPO-normalised MACD on several timeframes. A slow timeframe sets the regime, a middle one defines the phase that tints the pane, and the chart timeframe tracks timing. A table lists the phase on four grid timeframes and weighs them into one consensus reading, MAJOR. An asset preset (Index, Stock, Crypto, Gold, or Adaptive) sets the chop threshold for each timeframe, and the table shows the value in use on every row.',
     howToUse:
       'Read the phase first, as context for your own analysis. What you do with it is your own decision.',
     access: 'Open-source',
@@ -340,15 +340,24 @@ export const indicators: Indicator[] = [
     image: '/indicators/osxqVQak.jpg',
     imageWidth: 960,
     imageHeight: 516,
-    tended: '2026-10-04',
+    tended: '2026-12-14',
     settings: [
+      {
+        name: 'Asset preset',
+        value: 'Auto',
+        effect: 'Asset class that sets the chop threshold of each timeframe; Auto reads it from the symbol',
+      },
       {
         name: 'Phase TF (mid)',
         value: '4 hours',
         effect: 'Timeframe whose phase sets the background colour and triangles',
       },
       { name: 'Regime TF (slow)', value: '1 day', effect: 'Slow layer, only its side of zero is used' },
-      { name: 'Chop threshold (|PPO| %)', value: '0.1', effect: 'PPO size below which a timeframe reads CHOP' },
+      {
+        name: 'Chop threshold (|PPO| %)',
+        value: '0.1',
+        effect: 'Custom preset only: PPO size below which every timeframe reads CHOP',
+      },
       { name: 'Phase confirm bars', value: '2', effect: 'Chart bars a new phase must hold before changing' },
       { name: 'Major bias threshold (%)', value: '20', effect: 'Net score needed before MAJOR stops reading MIXED' },
       {
@@ -374,6 +383,10 @@ export const indicators: Indicator[] = [
       {
         q: 'Why does the table tell me to view a lower timeframe?',
         a: 'The phase is set on Phase TF (mid), 4 hours by default. When the chart timeframe is equal to or above it, a warning row appears. The layout expects a chart below that timeframe, for example 1 hour.',
+      },
+      {
+        q: 'Why does the CHOP% column show a different number on each row?',
+        a: 'PPO gets larger on slower timeframes and on more volatile assets, so one fixed threshold reads CHOP often on fast rows and almost never on the daily row. Each preset holds a threshold per timeframe, set so that about 15% of bars read CHOP on sample symbols of that class. With the Stock preset the grid is 30 minutes, 1 hour, 1 day and 1 week. Custom uses one value on every row.',
       },
     ],
   },

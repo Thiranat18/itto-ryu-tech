@@ -1,6 +1,27 @@
 {
- "version": "1.0",
+ "version": "2.0",
  "settings": [
+  {
+   "group": "Asset preset",
+   "name": "Asset preset",
+   "value": "Auto",
+   "range": "Auto, Index, Stock, Crypto, Gold, Adaptive, Custom",
+   "effect": "Sets each timeframe's chop threshold; Auto picks the class from the symbol"
+  },
+  {
+   "group": "Asset preset",
+   "name": "Stock preset: use 30m / 1H / D / W",
+   "value": "On",
+   "range": "",
+   "effect": "Stock preset only: grid 30m, 1H, D, W, Phase TF D, Regime TF W; timeframe inputs ignored"
+  },
+  {
+   "group": "Asset preset",
+   "name": "Adaptive lookback (bars)",
+   "value": "500",
+   "range": "50 or more",
+   "effect": "Adaptive preset only: bars per timeframe behind the rolling 15th percentile of absolute PPO"
+  },
   {
    "group": "Timeframes",
    "name": "Regime TF (slow)",
@@ -41,7 +62,7 @@
    "name": "Chop threshold (|PPO| %)",
    "value": "0.1",
    "range": "0 or more, step 0.05",
-   "effect": "Absolute PPO below this reads CHOP on table rows and background"
+   "effect": "Custom preset only: absolute PPO below this reads CHOP on table rows and background"
   },
   {
    "group": "Phase logic",
@@ -150,7 +171,7 @@
    "reading": "Not a trend reading",
    "measures": "The timeframe set in Grid TF 1 to 4. Minute values that divide by 60 print as hours (240 prints 4H), other minute values get an m (30 prints 30m), and values such as D print as entered.",
    "setup": "",
-   "notMean": "Not the Phase TF setting; the table never says which timeframe drives the background.",
+   "notMean": "Not the Phase TF setting; the Preset row names the timeframe that drives the background.",
    "check": "Is one of these rows the same timeframe as the Phase TF?"
   },
   {
@@ -158,7 +179,7 @@
    "label": "EST BULL",
    "where": "MTF table, PHASE column (any grid row)",
    "reading": "Uptrend",
-   "measures": "On that row's last closed bar: PPO is +0.10% or more and above its signal line, and the last closed Regime TF (daily) PPO is above zero.",
+   "measures": "On that row's last closed bar: PPO is at or above that row's chop threshold (CHOP% column) and above its signal line, and the last closed Regime TF (daily) PPO is above zero.",
    "setup": "Trend continuation, with this row and the daily regime on the same side. Technicians often wait for the slower rows to agree and then watch for pullbacks within the trend, framing risk beyond the last swing low or as an ATR multiple.",
    "notMean": "Not a forecast that the move continues, and not confirmed by the other rows.",
    "check": "Do the slower rows read the same way?"
@@ -168,7 +189,7 @@
    "label": "EMRG BULL",
    "where": "MTF table, PHASE column (any grid row)",
    "reading": "Uptrend, emerging",
-   "measures": "On that row's last closed bar: PPO is +0.10% or more and above its signal line, while the last closed Regime TF (daily) PPO is zero or below.",
+   "measures": "On that row's last closed bar: PPO is at or above that row's chop threshold (CHOP% column) and above its signal line, while the last closed Regime TF (daily) PPO is zero or below.",
    "setup": "A possible early regime change, or a counter-trend move: this row reads up while the daily PPO is still at or below zero. Technicians often wait for the daily to cross zero or a first pullback to hold, framing risk beyond the swing low.",
    "notMean": "Not agreement with the daily timeframe; the daily PPO is still at or below zero.",
    "check": "Is the daily row still reading down?"
@@ -178,7 +199,7 @@
    "label": "BULL PB",
    "where": "MTF table, PHASE column (any grid row)",
    "reading": "Uptrend, pulling back",
-   "measures": "On that row's last closed bar: PPO is +0.10% or more but at or below its signal line, and the latest spell above the signal peaked no lower than the spell before.",
+   "measures": "On that row's last closed bar: PPO is at or above that row's chop threshold (CHOP% column) but at or below its signal line, and the latest spell above the signal peaked no lower than the spell before.",
    "setup": "Trend continuation after a pullback: momentum has dipped below its signal while staying above zero. Technicians often wait for the histogram to turn back up on a closed bar, and frame risk beyond the pullback low or as an ATR multiple.",
    "notMean": "Not a sign the pullback has ended; PPO is simply still above zero.",
    "check": "Has the chart histogram turned up yet, and has that bar closed?"
@@ -188,7 +209,7 @@
    "label": "WEAK BULL",
    "where": "MTF table, PHASE column (any grid row)",
    "reading": "Uptrend, slowing",
-   "measures": "On that row's last closed bar: PPO is +0.10% or more but at or below its signal line, and the latest spell above the signal peaked lower than the spell before.",
+   "measures": "On that row's last closed bar: PPO is at or above that row's chop threshold (CHOP% column) but at or below its signal line, and the latest spell above the signal peaked lower than the spell before.",
    "setup": "Momentum fading in an uptrend: a lower PPO peak than the one before. Technicians often read this as a warning rather than a plain pullback, wait for a cross above the signal or a drop below zero, and frame risk closer to the recent swing.",
    "notMean": "Not a downtrend; PPO is still above zero on this row.",
    "check": "Do the faster rows already read down or chop?"
@@ -198,7 +219,7 @@
    "label": "EST BEAR",
    "where": "MTF table, PHASE column (any grid row)",
    "reading": "Downtrend",
-   "measures": "On that row's last closed bar: PPO is -0.10% or less and at or below its signal line, and the last closed Regime TF (daily) PPO is zero or below.",
+   "measures": "On that row's last closed bar: PPO is at or below minus that row's chop threshold (CHOP% column) and at or below its signal line, and the last closed Regime TF (daily) PPO is zero or below.",
    "setup": "Trend continuation, with this row and the daily regime on the same side. Technicians often wait for the slower rows to agree and then watch for bounces within the trend, framing risk beyond the last swing high or as an ATR multiple.",
    "notMean": "Not a forecast that the decline continues, and not confirmed by the other rows.",
    "check": "Do the slower rows read the same way?"
@@ -208,7 +229,7 @@
    "label": "EMRG BEAR",
    "where": "MTF table, PHASE column (any grid row)",
    "reading": "Downtrend, emerging",
-   "measures": "On that row's last closed bar: PPO is -0.10% or less and at or below its signal line, while the last closed Regime TF (daily) PPO is above zero.",
+   "measures": "On that row's last closed bar: PPO is at or below minus that row's chop threshold (CHOP% column) and at or below its signal line, while the last closed Regime TF (daily) PPO is above zero.",
    "setup": "A possible early regime change, or a counter-trend move: this row reads down while the daily PPO is still above zero. Technicians often wait for the daily to cross zero or a first bounce to fail, framing risk beyond the swing high.",
    "notMean": "Not agreement with the daily timeframe; the daily PPO is still above zero.",
    "check": "Is the daily row still reading up?"
@@ -218,7 +239,7 @@
    "label": "BEAR RALLY",
    "where": "MTF table, PHASE column (any grid row)",
    "reading": "Downtrend, bouncing",
-   "measures": "On that row's last closed bar: PPO is -0.10% or less but above its signal line, and the latest spell at or below the signal bottomed no higher than the spell before.",
+   "measures": "On that row's last closed bar: PPO is at or below minus that row's chop threshold (CHOP% column) but above its signal line, and the latest spell at or below the signal bottomed no higher than the spell before.",
    "setup": "Trend continuation after a bounce: momentum has lifted above its signal while staying below zero. Technicians often wait for the histogram to turn back down on a closed bar, and frame risk beyond the bounce high or as an ATR multiple.",
    "notMean": "Not a turn to an uptrend; PPO is still below zero on this row.",
    "check": "Has the chart histogram turned down yet, and has that bar closed?"
@@ -228,7 +249,7 @@
    "label": "WEAK BEAR",
    "where": "MTF table, PHASE column (any grid row)",
    "reading": "Downtrend, slowing",
-   "measures": "On that row's last closed bar: PPO is -0.10% or less but above its signal line, and the latest spell at or below the signal bottomed higher than the spell before.",
+   "measures": "On that row's last closed bar: PPO is at or below minus that row's chop threshold (CHOP% column) but above its signal line, and the latest spell at or below the signal bottomed higher than the spell before.",
    "setup": "Momentum fading in a downtrend: a higher PPO trough than the one before. Technicians often read this as a warning rather than a plain bounce, wait for a cross below the signal or a rise above zero, and frame risk closer to the recent swing.",
    "notMean": "Not an uptrend; PPO is still below zero on this row.",
    "check": "Do the faster rows already read up or chop?"
@@ -238,7 +259,7 @@
    "label": "CHOP",
    "where": "MTF table, PHASE column (any grid row)",
    "reading": "Sideways or chop",
-   "measures": "On that row's last closed bar the absolute PPO is below 0.10%. Also shown while that row's PPO, its signal line or the daily regime PPO has no data yet.",
+   "measures": "On that row's last closed bar the absolute PPO is below that row's chop threshold (CHOP% column). Also shown while that row's PPO, its signal line or the daily regime PPO has no data yet.",
    "setup": "A range or a transition: momentum sits too close to zero for a trend reading. Technicians often wait for the PPO to leave the band with a slower timeframe agreeing, and usually frame risk in a range beyond its edges.",
    "notMean": "Not proof of a range; it can also mean data is still loading.",
    "check": "Is there enough history loaded for this timeframe?"
@@ -374,6 +395,26 @@
    "check": "What does the pane background colour show?"
   },
   {
+   "section": "Preset",
+   "label": "CHOP% column",
+   "where": "MTF table, CHOP% column (grid rows)",
+   "reading": "Not a trend reading",
+   "measures": "The chop threshold in use on that row, as a percentage of PPO. It comes from the asset preset and the row's timeframe. With Adaptive it is that timeframe's rolling 15th percentile of absolute PPO on closed bars; with Custom it is the Chop threshold input on every row.",
+   "setup": "",
+   "notMean": "Not the row's PPO value, and not a probability.",
+   "check": "Does the Preset row show the asset class you expect for this symbol?"
+  },
+  {
+   "section": "Preset",
+   "label": "Preset: name (auto) · phase TF n%",
+   "where": "MTF table, Preset row",
+   "reading": "Not a trend reading",
+   "measures": "The active asset preset, with (auto) when Auto chose it from the symbol, then the Phase TF and its chop threshold. Auto reads gold from the symbol name (XAU, GOLD, GC), crypto and stocks from the symbol type, and uses Index for everything else.",
+   "setup": "",
+   "notMean": "Not a check that the symbol fits the class; forex pairs and commodities other than gold read Index.",
+   "check": "Is this the class you would choose for this symbol?"
+  },
+  {
    "section": "Warning row",
    "label": "⚠ chart TF ≥ phase TF — view lower TF",
    "where": "MTF table, bottom row",
@@ -388,7 +429,7 @@
    "label": "Teal background",
    "where": "MACD Phase pane background",
    "reading": "Uptrend",
-   "measures": "Committed Phase TF (4H) phase is EST BULL: 4H PPO +0.10% or more and above its signal line, daily PPO above zero, on closed bars, held 2 chart bars.",
+   "measures": "Committed Phase TF (4H) phase is EST BULL: 4H PPO at or above its chop threshold and above its signal line, daily PPO above zero, on closed bars, held 2 chart bars.",
    "setup": "Trend continuation on the Phase TF, with the daily regime on the same side. Technicians often wait for a pullback within the trend to end, and frame risk beyond the last swing low or as an ATR multiple.",
    "notMean": "Not the 4H table row; that row has no confirm delay and can differ briefly.",
    "check": "Does the 4H table row show the same phase?"
@@ -398,7 +439,7 @@
    "label": "Cyan background",
    "where": "MACD Phase pane background",
    "reading": "Uptrend, emerging",
-   "measures": "Committed Phase TF (4H) phase is EMRG BULL: 4H PPO +0.10% or more and above its signal line, daily PPO zero or below, on closed bars, held 2 chart bars.",
+   "measures": "Committed Phase TF (4H) phase is EMRG BULL: 4H PPO at or above its chop threshold and above its signal line, daily PPO zero or below, on closed bars, held 2 chart bars.",
    "setup": "A possible early regime change, or a counter-trend move: the Phase TF reads up while the daily PPO is still at or below zero. Technicians often wait for the daily to cross zero or a first pullback to hold, framing risk beyond the swing low.",
    "notMean": "Not agreement with the daily timeframe; the daily PPO is zero or below.",
    "check": "Is the daily row still reading down?"
@@ -408,7 +449,7 @@
    "label": "Light green background",
    "where": "MACD Phase pane background",
    "reading": "Uptrend, pulling back",
-   "measures": "Committed Phase TF (4H) phase is BULL PB: 4H PPO +0.10% or more but at or below its signal line, latest PPO peak not lower than the one before. Closed bars, held 2 chart bars.",
+   "measures": "Committed Phase TF (4H) phase is BULL PB: 4H PPO at or above its chop threshold but at or below its signal line, latest PPO peak not lower than the one before. Closed bars, held 2 chart bars.",
    "setup": "Trend continuation after a pullback on the Phase TF. Technicians often wait for the chart histogram to turn up on a closed bar, the turn this tool marks with a triangle, and frame risk beyond the pullback low or as an ATR multiple.",
    "notMean": "Not a new downtrend; the 4H PPO is still above zero.",
    "check": "Has a ▲ triangle printed, and has its bar closed?"
@@ -418,7 +459,7 @@
    "label": "Orange background",
    "where": "MACD Phase pane background",
    "reading": "Uptrend, slowing",
-   "measures": "Committed Phase TF (4H) phase is WEAK BULL: 4H PPO +0.10% or more but at or below its signal line, latest PPO peak lower than the one before. Closed bars, held 2 chart bars.",
+   "measures": "Committed Phase TF (4H) phase is WEAK BULL: 4H PPO at or above its chop threshold but at or below its signal line, latest PPO peak lower than the one before. Closed bars, held 2 chart bars.",
    "setup": "Momentum fading in an uptrend on the Phase TF: a lower PPO peak. Technicians often read this as a warning rather than a plain pullback, wait for a cross above the signal or a drop below zero, and frame risk closer to the recent swing.",
    "notMean": "Not a downtrend; easy to confuse with the coral WEAK BEAR tint.",
    "check": "Is the 4H PPO above or below zero?"
@@ -428,7 +469,7 @@
    "label": "Red background",
    "where": "MACD Phase pane background",
    "reading": "Downtrend",
-   "measures": "Committed Phase TF (4H) phase is EST BEAR: 4H PPO -0.10% or less and at or below its signal line, daily PPO zero or below, on closed bars, held 2 chart bars.",
+   "measures": "Committed Phase TF (4H) phase is EST BEAR: 4H PPO at or below minus its chop threshold and at or below its signal line, daily PPO zero or below, on closed bars, held 2 chart bars.",
    "setup": "Trend continuation on the Phase TF, with the daily regime on the same side. Technicians often wait for a bounce within the trend to end, and frame risk beyond the last swing high or as an ATR multiple.",
    "notMean": "Not a forecast; it describes closed 4H bars after a brief confirm delay.",
    "check": "Does the 4H table row show the same phase?"
@@ -438,7 +479,7 @@
    "label": "Lavender background",
    "where": "MACD Phase pane background",
    "reading": "Downtrend, emerging",
-   "measures": "Committed Phase TF (4H) phase is EMRG BEAR: 4H PPO -0.10% or less and at or below its signal line, daily PPO above zero, on closed bars, held 2 chart bars.",
+   "measures": "Committed Phase TF (4H) phase is EMRG BEAR: 4H PPO at or below minus its chop threshold and at or below its signal line, daily PPO above zero, on closed bars, held 2 chart bars.",
    "setup": "A possible early regime change, or a counter-trend move: the Phase TF reads down while the daily PPO is still above zero. Technicians often wait for the daily to cross zero or a first bounce to fail, framing risk beyond the swing high.",
    "notMean": "Not agreement with the daily timeframe; the daily PPO is still above zero.",
    "check": "Is the daily row still reading up?"
@@ -448,7 +489,7 @@
    "label": "Pink background",
    "where": "MACD Phase pane background",
    "reading": "Downtrend, bouncing",
-   "measures": "Committed Phase TF (4H) phase is BEAR RALLY: 4H PPO -0.10% or less but above its signal line, latest PPO trough not higher than the one before. Closed bars, held 2 chart bars.",
+   "measures": "Committed Phase TF (4H) phase is BEAR RALLY: 4H PPO at or below minus its chop threshold but above its signal line, latest PPO trough not higher than the one before. Closed bars, held 2 chart bars.",
    "setup": "Trend continuation after a bounce on the Phase TF. Technicians often wait for the chart histogram to turn down on a closed bar, the turn this tool marks with a triangle, and frame risk beyond the bounce high or as an ATR multiple.",
    "notMean": "Not a new uptrend; the 4H PPO is still below zero.",
    "check": "Has a ▼ triangle printed, and has its bar closed?"
@@ -458,7 +499,7 @@
    "label": "Coral background",
    "where": "MACD Phase pane background",
    "reading": "Downtrend, slowing",
-   "measures": "Committed Phase TF (4H) phase is WEAK BEAR: 4H PPO -0.10% or less but above its signal line, latest PPO trough higher than the one before. Closed bars, held 2 chart bars.",
+   "measures": "Committed Phase TF (4H) phase is WEAK BEAR: 4H PPO at or below minus its chop threshold but above its signal line, latest PPO trough higher than the one before. Closed bars, held 2 chart bars.",
    "setup": "Momentum fading in a downtrend on the Phase TF: a higher PPO trough. Technicians often read this as a warning rather than a plain bounce, wait for a cross below the signal or a rise above zero, and frame risk closer to the recent swing.",
    "notMean": "Not an uptrend; easy to confuse with the orange WEAK BULL tint.",
    "check": "Is the 4H PPO above or below zero?"
@@ -468,7 +509,7 @@
    "label": "Grey background",
    "where": "MACD Phase pane background",
    "reading": "Sideways or chop",
-   "measures": "Committed Phase TF (4H) phase is CHOP: absolute 4H PPO below 0.10%, or data not yet loaded. Closed bars, held 2 chart bars.",
+   "measures": "Committed Phase TF (4H) phase is CHOP: absolute 4H PPO below its chop threshold, or data not yet loaded. Closed bars, held 2 chart bars.",
    "setup": "A range or a transition on the Phase TF: momentum sits too close to zero for a trend reading. Technicians often wait for the PPO to leave the band with the daily agreeing, and usually frame risk in a range beyond its edges.",
    "notMean": "Not proof of a range; the pane also starts grey until a first phase commits.",
    "check": "Is the 4H PPO near zero, or is history still loading?"
