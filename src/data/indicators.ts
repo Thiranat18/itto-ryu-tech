@@ -339,7 +339,7 @@ export const indicators: Indicator[] = [
     url: 'https://www.tradingview.com/script/osxqVQak-MACD-Trend-Phase-MTF-by-Itto-Ryu/',
     image: '/indicators/osxqVQak.jpg',
     imageWidth: 960,
-    imageHeight: 516,
+    imageHeight: 1028,
     tended: '2026-12-14',
     settings: [
       {
